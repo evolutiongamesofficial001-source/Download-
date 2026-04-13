@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCine - Streaming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- melhora compatibilidade com YouTube -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-container">
+
+        <div class="logo">
+            <span>▶</span>
+            <h1>eCine</h1>
+        </div>
+
+        <div class="search-bar">
+            <input id="searchInput" placeholder="Buscar filmes e séries...">
+            <button id="searchBtn">🔍</button>
+        </div>
+
+        <nav>
+            <button class="category-btn active" data-category="todos">Todos</button>
+            <button class="category-btn" data-category="filme">Filmes</button>
+            <button class="category-btn" data-category="serie">Séries</button>
+        </nav>
+
+        <button id="favoritesBtn">
+            ♥ <span id="favoritesCount">0</span>
+        </button>
+
+    </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+    <section class="hero">
+        <h2 id="heroTitle">Bem-vindo ao eCine</h2>
+        <p id="heroDescription">Assista filmes e séries</p>
+    </section>
+
+    <section class="content-section">
+        <h2>Catálogo <span id="contentCount">(0)</span></h2>
+        <div id="contentGrid"></div>
+
+        <div id="emptyState" style="display:none;">
+            Nenhum conteúdo encontrado
+        </div>
+    </section>
+
+</main>
+
+<!-- MODAL PLAYER -->
+<div id="playerModal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="closeBtn">✕</button>
+
+        <!-- PLAYER HÍBRIDO -->
+        <div class="player-container">
+
+            <!-- YouTube -->
+            <iframe
+                id="videoPlayer"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                style="display:none;">
+            </iframe>
+
+            <!-- Vídeo real -->
+            <video id="videoHTML" controls style="width:100%; display:none;">
+                <source id="videoSource" src="" type="video/mp4">
+            </video>
+
+        </div>
+
+        <!-- INFO -->
+        <div class="player-info">
+
+            <h2 id="playerTitle"></h2>
+            <p id="playerDescription"></p>
+
+            <!-- EPISÓDIOS -->
+            <div id="episodesContainer" style="display:none;">
+                <h3>Episódios</h3>
+                <div id="episodesList"></div>
+            </div>
+
+            <!-- CONTROLES -->
+            <div id="episodeControls" style="display:none;">
+                <button id="prevEpisodeBtn">←</button>
+                <span id="episodeInfo"></span>
+                <button id="nextEpisodeBtn">→</button>
+            </div>
+
+            <!-- AÇÕES -->
+            <button id="addFavoriteBtn">
+                ♥ Favoritar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 eCine</p>
+</footer>
+
+<!-- JS -->
+<script src="app.js"></script>
+
+</body>
+</html>
